@@ -191,7 +191,7 @@ export async function POST(request: NextRequest) {
       },
       { status: 201 }
     );
-  } catch (err: any) {
+  } catch (err: unknown) {
     await store.updatePayoutStatus(payout.id, "failed");
     // The merchant gets a sentence; the log keeps the revert dump, which is
     // the only place it is actually useful.

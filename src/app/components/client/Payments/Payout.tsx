@@ -115,8 +115,8 @@ export default function Payout({
       setAmount("");
       setDestination("");
       onPaidOut();
-    } catch (e: any) {
-      setError(e.message ?? "Payout failed.");
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : "Payout failed.");
     } finally {
       setSubmitting(false);
     }

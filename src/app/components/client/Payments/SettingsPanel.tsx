@@ -143,8 +143,8 @@ export default function SettingsPanel() {
       if (!r.ok) throw new Error(d?.error ?? `HTTP ${r.status}`);
       setWebhookSaved(true);
       setTimeout(() => setWebhookSaved(false), 1800);
-    } catch (e: any) {
-      setWebhookError(e.message ?? "Could not save webhook URL.");
+    } catch (e: unknown) {
+      setWebhookError(e instanceof Error ? e.message : "Could not save webhook URL.");
     } finally {
       setSavingWebhook(false);
     }
@@ -167,8 +167,8 @@ export default function SettingsPanel() {
       setDisplayName(d.displayName ?? "");
       setNameSaved(true);
       setTimeout(() => setNameSaved(false), 1800);
-    } catch (e: any) {
-      setNameError(e.message ?? "Could not save business name.");
+    } catch (e: unknown) {
+      setNameError(e instanceof Error ? e.message : "Could not save business name.");
     } finally {
       setSavingName(false);
     }
@@ -189,8 +189,8 @@ export default function SettingsPanel() {
       if (!r.ok) throw new Error(d?.error ?? `HTTP ${r.status}`);
       setAllowedIps(d.allowedIps ?? []);
       setIpDraft("");
-    } catch (e: any) {
-      setIpError(e.message ?? "Could not save IP allowlist.");
+    } catch (e: unknown) {
+      setIpError(e instanceof Error ? e.message : "Could not save IP allowlist.");
     } finally {
       setSavingIps(false);
     }
@@ -240,8 +240,8 @@ export default function SettingsPanel() {
       const d = await r.json();
       if (!r.ok) throw new Error(d?.error ?? `HTTP ${r.status}`);
       setLogoDataUrl(next === null ? null : d.logoDataUrl ?? next);
-    } catch (err: any) {
-      setLogoError(err.message ?? "Could not save logo.");
+    } catch (err: unknown) {
+      setLogoError(err instanceof Error ? err.message : "Could not save logo.");
     } finally {
       setSavingLogo(false);
     }

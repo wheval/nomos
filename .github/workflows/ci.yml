@@ -46,7 +46,6 @@ jobs:
           # @starkware-libs metadata is readable anonymously, so an empty
           # expansion looks fine right up until the download.
           npm config set //npm.pkg.github.com/:_authToken "$GH_PACKAGES_TOKEN"
-          echo "token length: ${#GH_PACKAGES_TOKEN}, starts: ${GH_PACKAGES_TOKEN:0:4}"
           npm install --no-audit --no-fund
 
       - name: Lint

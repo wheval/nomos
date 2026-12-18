@@ -69,9 +69,9 @@ export default function SelectWallet({ variant = "ctaBig" }: { variant?: "nav" |
     try {
       await handleSelectedWallet(w);
       setPickerOpen(false);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.log("Wallet connection failed.\n", err);
-      setError(err?.message ?? "Wallet connection failed.");
+      setError(err instanceof Error ? err.message : "Wallet connection failed.");
     } finally {
       setConnecting(false);
     }
