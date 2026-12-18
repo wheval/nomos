@@ -148,8 +148,8 @@ export async function POST(request: NextRequest) {
     let operatingWallet: string;
     try {
       operatingWallet = operatingWalletAddress();
-    } catch (err: any) {
-      return NextResponse.json({ error: err?.message ?? String(err) }, { status: 500 });
+    } catch (err: unknown) {
+      return NextResponse.json({ error: err instanceof Error ? err.message : String(err) }, { status: 500 });
     }
     verified = await verifyFlowBDeposit({
       txHash,

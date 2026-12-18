@@ -129,8 +129,8 @@ export async function POST(request: NextRequest) {
 
       await deliverPaymentWebhook({ ...deposit, status: "shielded", shieldTxHash });
       results.push({ depositId, ok: true });
-    } catch (err: any) {
-      results.push({ depositId, ok: false, error: err?.message ?? String(err) });
+    } catch (err: unknown) {
+      results.push({ depositId, ok: false, error: err instanceof Error ? err.message : String(err) });
     }
   }
 

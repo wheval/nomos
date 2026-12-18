@@ -88,7 +88,7 @@ export default function Checkout() {
         return r.json();
       })
       .then((d) => setLinkData(d))
-      .catch((e) => setLinkError(e.message ?? "Could not load this payment link."))
+      .catch((e) => setLinkError(e instanceof Error ? e.message : "Could not load this payment link."))
       .finally(() => setLoadingLink(false));
   }, [id]);
 
@@ -440,8 +440,8 @@ export default function Checkout() {
       const provider = constants.myFrontendProviders[myFrontendProviderIndex];
       const txR = await provider.waitForTransaction(txH, { retries: 400, retryInterval: 3000 });
       setResult(receiptToResult(txR, txH, `${fmtTokenAmount(amountWei, decimals)} ${token}`));
-    } catch (error: any) {
-      setResult(errorResult(error?.message ?? error?.toString?.() ?? String(error)));
+    } catch (error: unknown) {
+      setResult(errorResult(error instanceof Error ? error.message : String(error)));
     } finally {
       clearTimeout(stallTimer);
       setPaying(false);
@@ -483,8 +483,8 @@ export default function Checkout() {
     try {
       await switchConnectedWalletNetwork(linkData.networkIndex);
       useFrontendProvider.getState().setCurrentFrontendProviderIndex(linkData.networkIndex);
-    } catch (e: any) {
-      setResult(errorResult(e?.message ?? "Could not switch wallet network."));
+    } catch (e: unknown) {
+      setResult(errorResult(e instanceof Error ? e.message : "Could not switch wallet network."));
     } finally {
       setSwitchingWallet(false);
     }

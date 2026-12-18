@@ -48,8 +48,8 @@ export async function verifyFlowBDeposit(params: {
   let receipt: any;
   try {
     receipt = await provider.getTransactionReceipt(params.txHash);
-  } catch (err: any) {
-    return { ok: false, reason: `Could not fetch receipt: ${err?.message ?? String(err)}` };
+  } catch (err: unknown) {
+    return { ok: false, reason: `Could not fetch receipt: ${err instanceof Error ? err.message : String(err)}` };
   }
 
   const r = receipt?.value ?? receipt;

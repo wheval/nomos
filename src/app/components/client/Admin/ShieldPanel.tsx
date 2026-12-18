@@ -74,8 +74,8 @@ export default function ShieldPanel() {
       if (!res.ok) throw new Error(body?.error ?? `Request failed (${res.status})`);
       setData(body);
       setSelected(new Set(body.deposits.map((d: Deposit) => d.id)));
-    } catch (err: any) {
-      setError(err?.message ?? String(err));
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : String(err));
       setData(null);
     } finally {
       setLoading(false);
@@ -126,8 +126,8 @@ export default function ShieldPanel() {
       setResults(body.results ?? []);
       setHashes((h) => ({ ...h, [key]: "" }));
       if (secret) await load(secret);
-    } catch (err: any) {
-      setError(err?.message ?? String(err));
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : String(err));
     } finally {
       setMarking(null);
     }

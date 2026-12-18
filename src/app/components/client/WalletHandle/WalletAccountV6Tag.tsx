@@ -173,8 +173,8 @@ export default function WalletAccountV6Tag() {
     try {
       const r = await myWalletAccount.strk20InvokeTransaction(actions);
       txH = r.transaction_hash;
-    } catch (error: any) {
-      setResult(errorResult(error?.message ?? error?.toString?.() ?? String(error)));
+    } catch (error: unknown) {
+      setResult(errorResult(error instanceof Error ? error.message : String(error)));
       return undefined;
     }
     setResult({
@@ -194,12 +194,12 @@ export default function WalletAccountV6Tag() {
         retryInterval: 3000,
       });
       setResult(receiptToResult(txR, txH, amountLabel));
-    } catch (error: any) {
+    } catch (error: unknown) {
       setResult({
         status: "error",
         title: "Could not confirm transaction",
         rows: [{ label: "Transaction", value: shortHex(txH), hash: txH }],
-        note: error?.message ?? error?.toString?.() ?? String(error),
+        note: error instanceof Error ? error.message : String(error),
       });
     }
     return txH;
@@ -243,8 +243,8 @@ export default function WalletAccountV6Tag() {
           `Add this to .env.local and restart the dev server to enable Echo:\n` +
           `NEXT_PUBLIC_STRK20_ECHO_HELPER_SEPOLIA=${addr}`,
       });
-    } catch (error: any) {
-      setResultDeploy(errorResult(error?.message ?? error?.toString?.() ?? String(error)));
+    } catch (error: unknown) {
+      setResultDeploy(errorResult(error instanceof Error ? error.message : String(error)));
     } finally {
       setDeploying(false);
     }
@@ -261,8 +261,8 @@ export default function WalletAccountV6Tag() {
     try {
       const r = await myWalletAccount.strk20Balances([]);
       setResultBalances(balancesToResult(r, myFrontendProviderIndex));
-    } catch (error: any) {
-      setResultBalances(errorResult(error?.message ?? error?.toString?.() ?? String(error)));
+    } catch (error: unknown) {
+      setResultBalances(errorResult(error instanceof Error ? error.message : String(error)));
     }
   };
 
@@ -388,8 +388,8 @@ export default function WalletAccountV6Tag() {
           { label: "tx", value: shortHex(txHash) },
         ],
       };
-    } catch (err: any) {
-      const msg = err?.message ?? String(err);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
       return {
         ok: false,
         title: `Could not fetch / parse receipt - ${msg}`,
